@@ -871,6 +871,16 @@ class SessionEvidenceTest(unittest.TestCase):
         self.assertEqual("query_too_long", payload["reason"])
         self.assertNotIn(long_query, json.dumps(payload))
 
+    def test_long_secret_shaped_query_is_sensitive_not_too_long(self) -> None:
+        self.codex_source()
+        self.binding("codex")
+        planted = "sk-" + ("q" * 32)
+        long_query = planted + " " + ("x" * 600)
+        code, payload, _ = self.run_cli(*self.scoped_args("search", "codex", long_query))
+        self.assertEqual(2, code)
+        self.assertEqual("query_looks_sensitive", payload["reason"])
+        self.assertNotIn(planted, json.dumps(payload))
+
     def test_empty_query_reports_its_reason(self) -> None:
         self.codex_source()
         self.binding("codex")
