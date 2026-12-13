@@ -58,6 +58,8 @@ Read these fields independently:
   `unavailable`;
 - `matches[]`: bounded sanitized fragments with role and exact line/block coordinates;
 - `revision` and `observed_at`: the starting file observation, not a permanent content hash.
+- `reason`, only with `invalid_request`: `query_empty`, `query_too_long`, `query_looks_sensitive` (stop; do
+  not rephrase the query), or `arguments`. The query is never echoed.
 
 A match can be `supported` while the source appended or overall coverage was partial. A no-match is
 `not_found_in_source` only with stable and complete allowlisted coverage; otherwise it is
