@@ -1564,10 +1564,11 @@ def main(
             query = parsed.query
             if not isinstance(query, str) or not query.strip():
                 raise EvidenceError("invalid_request", exit_code=2, reason="query_empty")
-            if len(query) > active_limits.query_characters:
-                raise EvidenceError("invalid_request", exit_code=2, reason="query_too_long")
+            # sensitive first: a long secret-shaped query must not be told to shorten and resend
             if is_sensitive_query(query):
                 raise EvidenceError("invalid_request", exit_code=2, reason="query_looks_sensitive")
+            if len(query) > active_limits.query_characters:
+                raise EvidenceError("invalid_request", exit_code=2, reason="query_too_long")
 
         native_home = Path(home).expanduser() if home is not None else Path.home()
         budget = ResolutionBudget(active_limits)
