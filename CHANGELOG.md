@@ -2,7 +2,7 @@
 
 All notable changes to this plugin. Newest first.
 
-## 0.5.2 — 2026-12-13
+## 0.5.2 — 2026-12-14
 
 - `session_evidence.py`: an `invalid_request` error now carries a `reason` field: `query_empty`,
   `query_too_long`, `query_looks_sensitive` (stop, do not rephrase) or `arguments`, so a fixable
