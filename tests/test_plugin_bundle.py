@@ -74,6 +74,21 @@ class ProductDrivenDevelopmentBundleTest(unittest.TestCase):
         self.assertIn("$product-driven-development", skill)
         self.assertIn("do not claim that the plugin registers", skill)
 
+    def test_skill_inherits_the_model_and_names_no_effort(self) -> None:
+        text = (SKILL_ROOT / "SKILL.md").read_text()
+        front = text.split("---\n")[1]
+        fields = {
+            key.strip(): value.strip()
+            for key, value in (
+                line.split(":", 1)
+                for line in front.splitlines()
+                if ":" in line and not line.startswith(" ")
+            )
+        }
+        self.assertEqual("product-driven-development", fields["name"])
+        self.assertEqual("inherit", fields["model"])
+        self.assertNotIn("effort", fields)
+
     def test_only_on_demand_helper_is_bundled(self) -> None:
         scripts = sorted(
             path.name for path in (SKILL_ROOT / "scripts").glob("*.py")
