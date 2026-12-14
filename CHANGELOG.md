@@ -8,6 +8,10 @@ All notable changes to this plugin. Newest first.
   `query_too_long`, `query_looks_sensitive` (stop, do not rephrase) or `arguments`, so a fixable
   query is told apart from a secret-shaped one. The query itself is still never echoed. The error
   code and exit code are unchanged; `references/session-evidence.md` lists the field.
+- Skill frontmatter now sets `model: inherit` and no effort, replacing the 0.5.1 pin of
+  `model: sonnet` and `effort: medium`. The skill runs in the calling session, so the pin switched
+  that turn's model (re-writing the session's prompt cache) and lowered the rest of the turn to
+  `medium` effort; it now runs on the session's own model and effort.
 
 ## 0.5.1 — 2026-10-24
 
